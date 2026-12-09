@@ -1,0 +1,25 @@
+analysis,scaling,strata,n_units,term,Df,SumOfSqs,R2,F_stat,p_value
+bee_mean_origin,standardized,blocks = pair_id,2038,Model,1,688.7586322630914,0.06762480434590981,147.67027511031372,0.001
+bee_mean_origin,standardized,blocks = pair_id,2038,Residual,2036,9496.241367736928,0.9323751956540921,NA,NA
+bee_mean_origin,standardized,blocks = pair_id,2038,Total,2037,10185,1,NA,NA
+right_wing_origin,standardized,blocks = pair_id,2046,Model,1,1089.5638853818607,0.10655881519627,243.78349908844126,0.001
+right_wing_origin,standardized,blocks = pair_id,2046,Residual,2044,9135.436114618135,0.8934411848037296,NA,NA
+right_wing_origin,standardized,blocks = pair_id,2046,Total,2045,10225,1,NA,NA
+bee_asymmetry_D_origin,standardized,blocks = pair_id,2038,Model,1,1383.3070006403404,0.13581806584588516,319.9853770755952,0.001
+bee_asymmetry_D_origin,standardized,blocks = pair_id,2038,Residual,2036,8801.692999359679,0.8641819341541167,NA,NA
+bee_asymmetry_D_origin,standardized,blocks = pair_id,2038,Total,2037,10185,1,NA,NA
+paired_wings_within_bee,standardized,blocks = bee_id (bee-centered),2038,side,1,751.3503899023399,0.24358523953514435,787.2709234255194,0.001
+paired_wings_within_bee,standardized,blocks = bee_id (bee-centered),2038,origin:side,1,390.09357463935487,0.12646700939624023,408.7431547997261,0.001
+paired_wings_within_bee,standardized,blocks = bee_id (bee-centered),2038,Residual,2036,1943.1041441045772,0.629947751068534,NA,NA
+bee_mean_origin,raw,blocks = pair_id,2038,Model,1,1.8064349459236233,0.08396174124018756,186.61459118144094,0.001
+bee_mean_origin,raw,blocks = pair_id,2038,Residual,2036,19.708542223928035,0.9160382587598149,NA,NA
+bee_mean_origin,raw,blocks = pair_id,2038,Total,2037,21.514977169851605,1,NA,NA
+right_wing_origin,raw,blocks = pair_id,2046,Model,1,2.6105240383148236,0.10801532624563949,247.51919325789643,0.001
+right_wing_origin,raw,blocks = pair_id,2046,Residual,2044,21.557565149123125,0.89198467375436,NA,NA
+right_wing_origin,raw,blocks = pair_id,2046,Total,2045,24.16808918743796,1,NA,NA
+bee_asymmetry_D_origin,raw,blocks = pair_id,2038,Model,1,1.453643982515265,0.15411141269005957,370.93636318560743,0.001
+bee_asymmetry_D_origin,raw,blocks = pair_id,2038,Residual,2036,7.978778685874372,0.8458885873099425,NA,NA
+bee_asymmetry_D_origin,raw,blocks = pair_id,2038,Total,2037,9.432422668389616,1,NA,NA
+paired_wings_within_bee,raw,blocks = bee_id (bee-centered),2038,side,1,1.898200892718318,0.2869795270689062,968.7540336008117,0.001
+paired_wings_within_bee,raw,blocks = bee_id (bee-centered),2038,origin:side,1,0.7268219912574795,0.10988459236032225,370.9363631855288,0.001
+paired_wings_within_bee,raw,blocks = bee_id (bee-centered),2038,Residual,2036,3.989389342937191,0.6031358805707516,NA,NA

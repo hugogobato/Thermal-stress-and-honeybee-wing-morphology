@@ -1,0 +1,25 @@
+colony_code,colony_label,pair_id,origin_label,n_wings_raw,n_workers_raw,n_right_complete,n_left_complete,n_workers_ge1_complete,n_paired_complete_veins,n_paired_hamuli
+COY01,CH01,01,Coyhaique,200,100,99,100,100,99,100
+COY02,CH02,02,Coyhaique,200,100,99,99,100,98,100
+COY03,CH03,03,Coyhaique,200,100,100,99,100,99,100
+COY04,CH04,04,Coyhaique,160,80,78,80,80,78,80
+COY05,CH05,05,Coyhaique,200,100,98,99,100,97,100
+COY06,CH06,06,Coyhaique,130,65,65,64,65,64,65
+COY07,CH07,07,Coyhaique,160,80,79,79,80,78,79
+COY08,CH08,08,Coyhaique,200,100,100,100,100,100,100
+COY09,CH09,09,Coyhaique,200,100,99,100,100,99,100
+COY10,CH10,10,Coyhaique,200,100,98,97,99,96,100
+COY11,CH11,11,Coyhaique,200,100,100,100,100,100,100
+COY12,CH12,12,Coyhaique,200,100,100,100,100,100,100
+RPR01,RP01,01,Ribeirão Preto,160,80,74,78,78,74,80
+RPR02,RP02,02,Ribeirão Preto,160,80,79,79,80,78,80
+RPR03,RP03,03,Ribeirão Preto,160,80,80,80,80,80,80
+RPR04,RP04,04,Ribeirão Preto,160,80,79,80,80,79,79
+RPR05,RP05,05,Ribeirão Preto,160,80,80,80,80,80,80
+RPR06,RP06,06,Ribeirão Preto,160,80,80,80,80,80,80
+RPR07,RP07,07,Ribeirão Preto,160,80,80,80,80,80,80
+RPR08,RP08,08,Ribeirão Preto,160,80,80,80,80,80,80
+RPR09,RP09,09,Ribeirão Preto,160,80,80,80,80,80,80
+RPR10,RP10,10,Ribeirão Preto,160,80,79,80,80,79,80
+RPR11,RP11,11,Ribeirão Preto,160,80,80,80,80,80,80
+RPR12,RP12,12,Ribeirão Preto,120,60,60,60,60,60,60

@@ -1,13 +1,5 @@
-analysis,actual,predicted,n,accuracy
-origin (right wing),Chile,Chile,864,0.7204301075268817
-origin (right wing),Chile,Ribeirao_Preto,251,0.7204301075268817
-origin (right wing),Ribeirao_Preto,Chile,321,0.7204301075268817
-origin (right wing),Ribeirao_Preto,Ribeirao_Preto,610,0.7204301075268817
-side within Coyhaique,right,right,688,0.6232078853046595
-side within Coyhaique,right,left,427,0.6232078853046595
-side within Coyhaique,left,right,414,0.6232078853046595
-side within Coyhaique,left,left,703,0.6232078853046595
-side within Ribeirão Preto,right,right,728,0.8019271948608137
-side within Ribeirão Preto,right,left,203,0.8019271948608137
-side within Ribeirão Preto,left,right,167,0.8019271948608137
-side within Ribeirão Preto,left,left,770,0.8019271948608137
+scenario,n_obs,class_1,class_2,n_class_1,n_class_2,loo_accuracy,loo_accuracy_pct,c1_correct,c1_misclass,c2_correct,c2_misclass,recall_class_1,recall_class_2
+origin_right_wing,2046,Chile,Ribeirao_Preto,1115,931,0.7204301075268817,72.04301075268818,864,251,610,321,0.7748878923766817,0.6552094522019334
+origin_bee_mean,2038,Chile,Ribeirao_Preto,1108,930,0.6609421000981355,66.09421000981355,805,303,542,388,0.7265342960288809,0.5827956989247312
+side_within_Coyhaique,2232,right,left,1115,1117,0.6232078853046595,62.320788530465954,688,427,703,414,0.6170403587443947,0.6293643688451208
+side_within_Ribeirao_Preto,1868,right,left,931,937,0.8019271948608137,80.19271948608136,728,203,770,167,0.7819548872180451,0.8217716115261473

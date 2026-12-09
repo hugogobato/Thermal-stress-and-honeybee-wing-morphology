@@ -2,23 +2,23 @@
 
 Data and complete analysis code for:
 
-> **Phenotypic plasticity, canalization, and developmental stability of the *Apis mellifera* wing: effects of developmental temperature on sister broods**
+> **Phenotypic plasticity, directional asymmetry, and developmental stability of the *Apis mellifera* wing: effects of contrasting developmental environments on sister broods**
 >
-> Caroline Vivian Gruber<sup>1,¥</sup>, Mariah Polido<sup>1,¥</sup>, Hugo Gobato Souto<sup>2</sup>, Ademilson Espencer E. Soares<sup>3</sup>, Ximena Araneda Duran<sup>4</sup>, Marco Antonio Del Lama<sup>1</sup>
+> Caroline Vivian Gruber<sup>1,¥</sup>, Mariah Polido<sup>1,¥</sup>, Hugo Gobato Souto<sup>2</sup>, Ademilson Espencer Egea Soares<sup>3</sup>, Ximena Araneda Duran<sup>4</sup>, Marco Antonio Del Lama<sup>1</sup>
 >
 > <sup>¥</sup> shared first authors
 >
-> <sup>1</sup> Departamento de Genética e Evolução, Universidade Federal de São Carlos, São Carlos, Brazil
-> <sup>2</sup> Instituto de Ciências Matemáticas e de Computação (ICMC), Universidade de São Paulo, São Carlos, Brazil
-> <sup>3</sup> Departamento de Genética, Faculdade de Medicina de Ribeirão Preto, Universidade de São Paulo, Brazil
-> <sup>4</sup> *(affiliation to be completed)*
+> <sup>1</sup> Departamento de Genética e Evolução, Universidade Federal de São Carlos, São Carlos, SP, Brazil
+> <sup>2</sup> Instituto de Ciências Matemáticas e de Computação, Universidade de São Paulo, São Carlos, SP, Brazil
+> <sup>3</sup> Departamento de Genética, Faculdade de Medicina de Ribeirão Preto, Universidade de São Paulo, Ribeirão Preto, SP, Brazil
+> <sup>4</sup> Facultad de Recursos Naturales, Universidad Católica de Temuco, Temuco, Chile
 
 | Author | ORCID |
 |---|---|
-| Caroline Vivian Gruber | [0009-0004-8760-9886](https://orcid.org/0009-0004-8760-9886)|
+| Caroline Vivian Gruber | [0009-0004-8760-9886](https://orcid.org/0009-0004-8760-9886) |
 | Mariah Polido | [0000-0001-9965-5127](https://orcid.org/0000-0001-9965-5127) |
 | Hugo Gobato Souto | [0000-0002-7039-0572](https://orcid.org/0000-0002-7039-0572) |
-| Ademilson Espencer E. Soares | [0000-0003-0180-0635](https://orcid.org/0000-0003-0180-0635) |
+| Ademilson Espencer Egea Soares | [0000-0003-0180-0635](https://orcid.org/0000-0003-0180-0635) |
 | Ximena Araneda Duran | [0000-0002-7876-6909](https://orcid.org/0000-0002-7876-6909) |
 | Marco Antonio Del Lama | [0000-0002-3329-8953](https://orcid.org/0000-0002-3329-8953) |
 
@@ -45,22 +45,45 @@ The dataset is **4,100 wings** from **2,065 bees** across **24 colonies**
 
 ---
 
+## BJLS-8336 Major Revision Pipeline (Final Manuscript Analyses & Figures)
+
+> **Important:** **All final manuscript statistical analyses, tables (Tables 1–3, Tables S1–S4), and regenerated figures (Figures 2–5, S1, and S2) are produced exclusively by the R pipeline** documented below. The earlier Python implementation (`python/`, `notebooks/`) and `reference_R_output/` are retained for archival provenance of the initial submission.
+
+### Final Revision R Scripts
+
+- **`R/run_revision_analyses.R`** — Complete, self-contained statistical pipeline for the BJLS-8336 major revision:
+  - Hierarchical nested linear mixed-effects models (`vein ~ origin * side + (1 | pair_id) + (1 | pair_id:bee_id)`) reporting REML fixed-effect estimates (β), SE, *t*, Type-III Wald χ², REML AIC/BIC, and total bee-level ICC (`results/results_lme_nested.csv`, `results/results_lme_anova.csv`).
+  - Formal genotype-by-environment (G × E) random-slope likelihood-ratio tests comparing `(1 | pair_id)` vs. `(1 + origin | pair_id)` via ML (`results/results_gxe_lrt.csv`) alongside bee-level cross-environment Pearson *r* and Spearman *ρ* correlations (`results/results_gxe_correlations.csv`).
+  - Stratified PERMANOVA eliminating within-bee pseudoreplication (`blocks = pair_id` on bee-level bilateral means, right wings, and signed asymmetry `D = R − L`; `blocks = bee_id` on bee-centred paired wings; `results/results_permanova_stratified.csv`).
+  - Bee-level MANOVA on bilateral means (`(R + L) / 2`) and signed asymmetry (`D = R − L`) reporting Pillai's trace, Wilks' lambda, Hotelling–Lawley trace, Roy's largest root, *F*, df, exact *p*-values, and follow-up Type-II ANOVA partial eta-squared (η²ₚ) (`results/results_manova_bee.csv`, `results/results_manova_followup.csv`).
+  - Rigorous partitioning of directional asymmetry (DA: signed `mean(R − L)`) from DA-corrected fluctuating asymmetry (`FA_corr = |(R − L) − mean(R − L)_colony|` and `SD(R − L)`), tested via worker-level LMMs and paired colony tests (`results/results_fa_lmm.csv`, `results/results_fa_paired_colonies.csv`, `results/results_da_colony.csv`, `results/results_fa_corrected_colony.csv`).
+  - Clean supplementary tables (`results/table_S1_clean.csv` through `results/table_S4_FA_clean.csv`), exact sample-size audits (`results/results_sample_sizes.csv`), PCA / MCD robust PCA / Mardia / LDA outputs, and ERA5 meteorological summaries (`results/climate_summary.csv`).
+- **`R/permanova.R`** — Standalone stratified PERMANOVA script (`blocks = pair_id` / `blocks = bee_id`, zero pseudoreplication).
+- **`R/make_revision_figures.R`** — Generates all publication-ready revision figures (`Figure_2` to `Figure_5`, `Figure_4A/B`, `Figure_5A/B`, `Figure_S1`, `Figure_S2`) in **`results/figures_revision/`** as both **vector PDF** and **300 dpi PNG** with standardised `vein 1`–`vein 5` labels and British English typography.
+
+To reproduce the entire final BJLS-8336 revision pipeline from the repository root:
+
+```bash
+Rscript R/run_revision_analyses.R
+Rscript R/make_revision_figures.R
+```
+
+---
+
 ## What is in this repository
 
 ```
-├── data/                    the two data files, plus a data dictionary
-├── python/                  the Python analysis  ← recommended
-├── notebooks/               the same analysis as a Jupyter notebook
-├── R/                       the original R analysis
-├── results/                 output of the Python pipeline (tables + figures)
-├── reference_R_output/      output of the R pipeline, as published
-└── docs/CONVERGENCE.pdf     proof that the two agree, number by number
+├── data/                        the two raw data files, plus a data dictionary
+├── R/                           final BJLS-8336 R pipeline (run_revision_analyses.R, permanova.R, make_revision_figures.R) + original analysis_main.Rmd
+├── results/                     final BJLS-8336 statistical outputs (CSVs, climate_summary.csv, Tables S1–S4)
+│   └── figures_revision/        final vector PDF + 300 dpi PNG figures (Figures 2–5, S1, S2)
+├── python/                      archival Python reimplementation of the initial submission
+├── notebooks/                   archival Jupyter notebook of the initial submission
+├── reference_R_output/          archival R output from the initial submission
+└── docs/CONVERGENCE.pdf         initial-submission R vs. Python convergence check
 ```
 
-The **R pipeline produced the published results**. The **Python pipeline is an
-independent reimplementation** written to check them: it was written against
-the R output, and every quantity is compared automatically. See
-[Do the two agree?](#do-the-two-agree) below — the answer is yes.
+All final manuscript analyses and figures for BJLS-8336 are produced exclusively by the **R pipeline** (`R/run_revision_analyses.R`, `R/permanova.R`, and `R/make_revision_figures.R`). The archival **Python pipeline** was originally written as an independent verification of the initial submission; see [Do the two agree?](#do-the-two-agree) below.
 
 ---
 
