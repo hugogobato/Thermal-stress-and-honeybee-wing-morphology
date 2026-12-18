@@ -76,7 +76,7 @@ Rscript R/make_revision_figures.R
 ├── data/                        the two raw data files, plus a data dictionary
 ├── R/                           final BJLS-8336 R pipeline (run_revision_analyses.R, permanova.R, make_revision_figures.R) + original analysis_main.Rmd
 ├── results/                     final BJLS-8336 statistical outputs (CSVs, climate_summary.csv, Tables S1–S4)
-│   └── figures_revision/        final vector PDF + 300 dpi PNG figures (Figures 2–5, S1, S2)
+│   └── figures_revision/        final Figure 1 (vector text PDF/EPS + 600 dpi PNG/TIFF) and Figures 2–5, S1, S2 (vector PDF + 300 dpi PNG)
 ├── python/                      archival Python reimplementation of the initial submission
 ├── notebooks/                   archival Jupyter notebook of the initial submission
 ├── reference_R_output/          archival R output from the initial submission
